@@ -178,7 +178,7 @@ Ensuite, changer son pseudo ou ajouter une permission demande l'accord de l'équ
 
 Explorer présente les bots que tout le monde peut ajouter à ses groupes. Une fois ton bot vérifié, sa **Page Explorer** apparaît dans le portail. Tu y règles :
 
-- la bannière, avec une image ou une couleur ;
+- la bannière ;
 - la phrase de présentation, la catégorie et la description ;
 - jusqu'à 12 commandes à mettre en avant ;
 - les liens vers ton site, ton aide et ta politique de confidentialité.
