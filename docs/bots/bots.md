@@ -99,8 +99,9 @@ bot.permissions([Permission::SendMessages, Permission::JoinCalls, Permission::Sh
 | **Gérer la room** | `Permission::ManageRooms` | `manage_rooms` | Changer de salle, utiliser l'enceinte, retirer quelqu'un de l'appel, si le chef de la room l'autorise aussi |
 | **Envoyer des messages privés** | `Permission::SendDirectMessages` | `send_direct_messages` | Écrire en privé aux personnes qui ont un groupe en commun avec lui, et recevoir leurs réponses |
 | **Supprimer des messages** | `Permission::DeleteMessages` | `delete_messages` | Supprimer les messages des autres, si le propriétaire du groupe l'autorise aussi |
+| **Expulser des membres** | `Permission::RemoveMembers` | `remove_members` | Retirer quelqu'un du groupe, si le propriétaire du groupe l'autorise aussi |
 
-Un nouveau bot a seulement **Envoyer des messages**. Partager un écran et écouter demandent aussi **Rejoindre les appels**. Les membres voient les permissions sur le profil du bot, et le groupe est prévenu quand un bot écoute un appel.
+Un nouveau bot a seulement **Envoyer des messages**. Partager un écran et écouter demandent aussi **Rejoindre les appels**. Les membres voient les permissions sur le profil du bot, et les personnes d'un appel sont prévenues quand un bot les écoute.
 
 ### <span style="color: #60A5FA;">🔶 Écouter un appel</span>
 
@@ -132,6 +133,23 @@ L'accord vaut pour ce groupe seulement. Il s'arrête si le bot quitte le groupe 
 Un bot supprime un message à la fois, et seulement ceux de moins de 14 jours. Il n'y a pas de quota : s'il va trop vite, Nookup le ralentit et l'erreur `deletion_limit` donne le temps à attendre. Compte environ 100 suppressions de suite, puis 8 par seconde, un peu moins quand les serveurs sont très chargés.
 
 Les messages du propriétaire du groupe sont compris dans son accord : le bot peut les supprimer aussi.
+
+### <span style="color: #60A5FA;">🔶 Expulser quelqu'un du groupe</span>
+
+Il faut les deux mêmes accords : la case **Expulser des membres** dans le portail, puis celui du propriétaire du groupe, décoché au départ. Le bot retire alors une personne avec son identifiant :
+
+```rust
+ctx.remove_member(&personne.id).await?;
+```
+
+La personne est prévenue, et le groupe voit que c'est le bot qui l'a retirée. Rien n'empêche de l'ajouter à nouveau.
+
+- Un bot ne peut jamais expulser le propriétaire du groupe, un autre bot ni lui-même.
+- Il expulse 3 personnes de suite, puis une toutes les 10 secondes.
+- 10 personnes par heure et par groupe au plus, et 100 par heure dans tous ses groupes.
+- Après 30 personnes en 24 heures dans un groupe, l'accord est retiré et le propriétaire est prévenu.
+
+> Vérifie toujours qui lance ta commande, par exemple avec `ctx.author_is_owner()` : sinon, n'importe quel membre pourrait faire expulser les autres.
 
 ### <span style="color: #60A5FA;">🔶 S'il manque une permission</span>
 

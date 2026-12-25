@@ -76,6 +76,9 @@ Toutes les erreurs de l'API ont la même forme :
 | `direct_message_limit` | 429 | Trop de messages privés sans réponse, ou trop de personnes contactées en une heure | Attends `retry_after` secondes, ou que la personne réponde |
 | `invalid_direct_message` | 400 | Un message privé contient un sondage, un embed ou un bouton | Envoie seulement du texte et des fichiers |
 | `deletion_limit` | 429 | Trop de suppressions d'un coup | Attends `retry_after` secondes |
+| `removal_not_allowed` | 403 | Le propriétaire du groupe n'a pas autorisé le bot à expulser des membres, ou l'accord a été retiré | Demande-lui de l'activer : appui long ou clic droit sur le bot dans la liste des membres, puis « Régler les permissions ». `permissions.remove_members` du groupe dit si c'est fait |
+| `member_not_removable` | 403 | La personne est le propriétaire du groupe, ou c'est un bot | Un bot ne peut pas les expulser |
+| `removal_limit` | 429 | Trop d'expulsions | Attends `retry_after` secondes |
 | `missing_permission` | 403 | L'action demande une permission décochée. `missing` donne son nom | Coche-la dans le portail, page Permissions |
 | `missing_read_permission` | 403 | L'action demande la permission **Lire tous les messages** | Active-la dans le portail, page Permissions |
 | `invalid_poll` | 400 | La question, les choix ou la durée ne conviennent pas | Question de 300 caractères, 1 à 10 choix de 55 caractères, et une durée de la liste |

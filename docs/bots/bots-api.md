@@ -58,6 +58,7 @@ Un message privé n'accepte ni sondage, ni embed, ni bouton. Dans la réponse, `
 | --- | --- |
 | `GET /groups/{groupe}` | Nom, propriétaire, nombre de membres et de bots, appel en cours. `permissions` : ce que le propriétaire laisse au bot dans ce groupe |
 | `GET /groups/{groupe}/members` | Ses membres, avec leur statut : `online`, `idle`, `dnd` ou `offline` |
+| `DELETE /groups/{groupe}/members/{id}` | Expulser quelqu'un, avec la permission `remove_members` et l'accord du propriétaire du groupe |
 | `GET /groups/{groupe}/call` | Les personnes dans l'appel |
 | `POST /groups/{groupe}/typing` | Montrer que le bot écrit |
 | `DELETE /groups/{groupe}` | Quitter le groupe |

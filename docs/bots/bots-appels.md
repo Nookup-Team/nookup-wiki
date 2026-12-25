@@ -44,7 +44,7 @@ son.finished().await;
 
 Il faut un bot [vérifié](bots.md) et la permission **Écouter les appels**. Un bot non vérifié peut rejoindre un appel, parler et partager un écran, mais il ne reçoit ni les voix ni les écrans des autres.
 
-Dès que ton bot entre dans un appel avec cette permission, Nookup prévient tout le groupe : un message dans la conversation dit qu'il écoute et peut enregistrer, et l'appel affiche « Ton bot écoute » tant qu'il est là. C'est automatique et ça ne se désactive pas. Si ton bot n'a pas besoin d'entendre, laisse la permission décochée : il n'y aura pas d'avertissement.
+Nookup prévient chaque personne de l'appel qu'il écoute et peut enregistrer : une fenêtre s'ouvre quand elle entre dans un appel où ton bot écoute, quand ton bot arrive et quand il rallume son casque. L'appel affiche aussi « Ton bot écoute » tant que c'est le cas. C'est automatique et ça ne se désactive pas. Si ton bot n'a pas besoin d'entendre, laisse la permission décochée ou garde son casque coupé : il n'y aura pas d'avertissement.
 
 ```rust
 let mut voix = appel.listen()?;
@@ -68,6 +68,19 @@ Quand le chat de proximité est actif, une voix baisse avec la distance et on ne
 `appel.proximity()` dit s'il est actif : c'est le chef de la room qui choisit, et sinon il s'active à partir de 5 participants. La voix de ton bot baisse aussi avec la distance pour les autres.
 
 > Si ton bot enregistre ou transcrit, explique en plus dans un message ce que tu gardes, combien de temps et pourquoi. Un bot qui le cache est supprimé.
+
+## <span style="color: #60A5FA;">🔷 Couper son micro et son casque</span>
+
+```rust
+appel.set_muted(true)?;     // plus personne ne l'entend
+appel.set_deafened(true)?;  // il n'entend plus personne
+```
+
+Les deux sont séparés : un bot au casque coupé peut continuer à parler. Tant que son casque est coupé, il ne reçoit ni les voix, ni les écrans, ni les caméras. `appel.is_muted()` et `appel.is_deafened()` donnent l'état actuel.
+
+Pour n'écouter que quand on te le demande, entre avec `ctx.join_call_deafened()`, puis rallume le casque avec `set_deafened(false)` : les personnes de l'appel sont prévenues à ce moment-là. Sans la permission **Écouter les appels**, le casque reste toujours coupé.
+
+Dix changements en 10 secondes au plus.
 
 ## <span style="color: #60A5FA;">🔷 Partager un écran</span>
 

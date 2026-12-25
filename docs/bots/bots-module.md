@@ -38,8 +38,10 @@ Et tout ce que le bot peut faire dans ce groupe :
 | `ctx.typing()` | Montrer que le bot écrit |
 | `ctx.info()` | Le groupe : nom, nombre de membres, propriétaire |
 | `ctx.members()` | La liste des membres |
+| `ctx.remove_member(id)` | Expulser quelqu'un, avec `Permission::RemoveMembers` et l'accord du propriétaire du groupe |
 | `ctx.author_is_owner()` | L'auteur est-il le propriétaire du groupe ? |
 | `ctx.join_call()` | Rejoindre l'appel |
+| `ctx.join_call_deafened()` | Rejoindre l'appel casque coupé |
 | `ctx.leave()` | Quitter le groupe |
 
 ## <span style="color: #60A5FA;">🔷 Commandes /</span>

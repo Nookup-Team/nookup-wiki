@@ -62,6 +62,8 @@ Chaque fonction s'écrit avec `async def`, et chaque appel à Nookup avec `await
 | `ctx.react("👍")` | Réagir au message |
 | `ctx.typing()` | Montrer que le bot écrit |
 | `ctx.members()` | Les membres du groupe |
+| `ctx.remove_member(personne)` | Expulser quelqu'un, avec `Permission.REMOVE_MEMBERS` et l'accord du propriétaire du groupe |
+| `ctx.join_call(deafened=True)` | Rejoindre l'appel casque coupé. Ensuite : `appel.set_deafened(False)` et `appel.set_muted(True)` |
 | `ctx.author_is_owner()` | L'auteur est-il le propriétaire du groupe ? |
 
 `ctx.rest` contient ce qui suit la commande, et `ctx.args` la même chose découpée à chaque espace. `ctx.client.http` donne accès à toute l'[API](bots-api.md).
