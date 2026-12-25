@@ -42,7 +42,7 @@ son.finished().await;
 
 ## <span style="color: #60A5FA;">🔷 Écouter</span>
 
-Il faut un bot [vérifié](bots.md) et la permission **Écouter les appels**. Un bot non vérifié peut rejoindre un appel, parler et partager un écran, mais il ne reçoit ni les voix ni les écrans des autres.
+Il faut un bot [vérifié](bots.md) et la permission « Écouter les appels ». Un bot non vérifié peut rejoindre un appel, parler et partager un écran, mais il ne reçoit ni les voix ni les écrans des autres.
 
 Nookup prévient chaque personne de l'appel qu'il écoute et peut enregistrer : une fenêtre s'ouvre quand elle entre dans un appel où ton bot écoute, quand ton bot arrive et quand il rallume son casque. L'appel affiche aussi « Ton bot écoute » tant que c'est le cas. C'est automatique et ça ne se désactive pas. Si ton bot n'a pas besoin d'entendre, laisse la permission décochée ou garde son casque coupé : il n'y aura pas d'avertissement.
 
@@ -78,7 +78,7 @@ appel.set_deafened(true)?;  // il n'entend plus personne
 
 Les deux sont séparés : un bot au casque coupé peut continuer à parler. Tant que son casque est coupé, il ne reçoit ni les voix, ni les écrans, ni les caméras. `appel.is_muted()` et `appel.is_deafened()` donnent l'état actuel.
 
-Pour n'écouter que quand on te le demande, entre avec `ctx.join_call_deafened()`, puis rallume le casque avec `set_deafened(false)` : les personnes de l'appel sont prévenues à ce moment-là. Sans la permission **Écouter les appels**, le casque reste toujours coupé.
+Pour n'écouter que quand on te le demande, entre avec `ctx.join_call_deafened()`, puis rallume le casque avec `set_deafened(false)` : les personnes de l'appel sont prévenues à ce moment-là. Sans la permission « Écouter les appels », le casque reste toujours coupé.
 
 Dix changements en 10 secondes au plus.
 
@@ -91,7 +91,7 @@ appel.share_screen(Video::url("https://…").size(1920, 1080).fps(30).bitrate(40
 
 Le son de la vidéo est envoyé avec l'image. `Video::screen()` partage l'écran de la machine du bot et `Video::pictures(…)` des images dessinées par ton programme. `share_screen` renvoie une valeur avec `stop()` et `finished()`.
 
-`appel.watch_screen(id)` reçoit l'écran partagé par quelqu'un, avec la permission **Écouter les appels**. Les images arrivent encodées en VP8 ou en H.264 : à toi de les décoder.
+`appel.watch_screen(id)` reçoit l'écran partagé par quelqu'un, avec la permission « Écouter les appels ». Les images arrivent encodées en VP8 ou en H.264 : à toi de les décoder.
 
 ## <span style="color: #60A5FA;">🔷 Se déplacer dans la room</span>
 

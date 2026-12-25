@@ -1,6 +1,6 @@
 # <span style="color: #60A5FA;">🐍 Le module Python</span>
 
-Le module `nookup` existe aussi pour Python, à partir de la version 3.10. Il fait les mêmes choses que le [module Rust](bots-module.md) : choisis le langage que tu connais.
+Le module `nookup` existe aussi pour Python, à partir de la version 3.10. Il fait les mêmes choses que le [module Rust](bots-module.md) : choisis le langage que tu connais. Son code et trois exemples sont sur [GitHub](https://github.com/Nookup-Team/nookup-py).
 
 ## <span style="color: #60A5FA;">🔷 Préparer le projet</span>
 

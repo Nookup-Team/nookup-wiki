@@ -22,7 +22,7 @@ Si le pseudo pouvait changer ensuite, un bot pourrait se faire vérifier sous un
 
 ## <span style="color: #60A5FA;">🔷 Ce que tu peux toujours changer</span>
 
-La photo et la description restent modifiables depuis la page **Informations générales** du [portail](https://nookup.me/portal/).
+La photo et la description restent modifiables depuis la page « Informations générales » du [portail](https://nookup.me/portal/).
 
 Tant que ton bot n'est pas vérifié, tu peux aussi changer son pseudo librement. Choisis-le bien avant de demander la vérification.
 

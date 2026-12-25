@@ -17,7 +17,7 @@ Le propriétaire de l'équipe peut tout faire. L'équipe peut aussi modifier ces
 
 ## <span style="color: #60A5FA;">🔷 Savoir qui a changé quelque chose</span>
 
-La page **Logs** du bot indique qui a fait chaque modification, et quand. Il faut un rôle qui permet de voir les logs.
+La page « Logs » du bot indique qui a fait chaque modification, et quand. Il faut un rôle qui permet de voir les logs.
 
 ## <span style="color: #60A5FA;">🔷 Protéger ton bot</span>
 

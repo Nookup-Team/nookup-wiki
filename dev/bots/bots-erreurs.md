@@ -80,7 +80,7 @@ Toutes les erreurs de l'API ont la même forme :
 | `member_not_removable` | 403 | La personne est le propriétaire du groupe, ou c'est un bot | Un bot ne peut pas les expulser |
 | `removal_limit` | 429 | Trop d'expulsions | Attends `retry_after` secondes |
 | `missing_permission` | 403 | L'action demande une permission décochée. `missing` donne son nom | Coche-la dans le portail, page Permissions |
-| `missing_read_permission` | 403 | L'action demande la permission **Lire tous les messages** | Active-la dans le portail, page Permissions |
+| `missing_read_permission` | 403 | L'action demande la permission « Lire tous les messages » | Active-la dans le portail, page Permissions |
 | `invalid_poll` | 400 | La question, les choix ou la durée ne conviennent pas | Question de 300 caractères, 1 à 10 choix de 55 caractères, et une durée de la liste |
 | `poll_closed` | 409 | Le sondage est déjà terminé | Rien à faire |
 | `invalid_reaction` | 400 | Ce n'est pas un emoji | Envoie un seul emoji |

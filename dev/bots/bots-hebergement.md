@@ -7,24 +7,24 @@ Un bot ne peut tourner qu'à un seul endroit à la fois : lancé une deuxième f
 ## <span style="color: #60A5FA;">🔷 Pterodactyl</span>
 
 1. Télécharge l'egg de ton langage : [Rust](https://nookup.me/portal/eggs/egg-nookup-bot.json) ou [Python](https://nookup.me/portal/eggs/egg-nookup-bot-python.json).
-2. Dans l'administration du panel, ouvre **Nests**, puis **Import Egg**.
+2. Dans l'administration du panel, ouvre « Nests », puis « Import Egg ».
 3. Crée un serveur avec cet egg : 1,5 Go de mémoire et 3 Go de disque au minimum en Rust, 256 Mo et 1 Go en Python.
-4. Dans l'onglet **Startup** du serveur, colle le jeton dans **Bot token**.
+4. Dans l'onglet « Startup » du serveur, colle le jeton dans « Bot token ».
 
 ## <span style="color: #60A5FA;">🔷 Pelican</span>
 
-Les eggs sont au format de Pelican : [Rust](https://nookup.me/portal/eggs/egg-nookup-bot.yaml) ou [Python](https://nookup.me/portal/eggs/egg-nookup-bot-python.yaml). Importe le tien depuis la page **Eggs** de l'administration.
+Les eggs sont au format de Pelican : [Rust](https://nookup.me/portal/eggs/egg-nookup-bot.yaml) ou [Python](https://nookup.me/portal/eggs/egg-nookup-bot-python.yaml). Importe le tien depuis la page « Eggs » de l'administration.
 
 ## <span style="color: #60A5FA;">🔷 Réglages de l'egg</span>
 
 | Réglage | Rôle |
 | --- | --- |
-| **Bot token** | Le jeton du portail |
-| **Bot file** | Python seulement : le fichier qui lance le bot, `bot.py` par défaut |
-| **Git repository** | L'adresse HTTPS du dépôt de ton bot. Vide : un petit bot d'exemple est créé |
-| **Git branch** | La branche à utiliser |
-| **Update at startup** | `1` pour prendre la dernière version du dépôt à chaque démarrage |
-| **Git username**, **Git access token** | Pour un dépôt privé. Un jeton en lecture seule suffit |
+| Bot token | Le jeton du portail |
+| Bot file | Python seulement : le fichier qui lance le bot, `bot.py` par défaut |
+| Git repository | L'adresse HTTPS du dépôt de ton bot. Vide : un petit bot d'exemple est créé |
+| Git branch | La branche à utiliser |
+| Update at startup | `1` pour prendre la dernière version du dépôt à chaque démarrage |
+| Git username, Git access token | Pour un dépôt privé. Un jeton en lecture seule suffit |
 
 En Rust, le premier démarrage compile le bot et prend quelques minutes. Les suivants sont rapides. En Python, les modules écrits dans `requirements.txt` sont installés à chaque démarrage : mets-y au moins `nookup`, ou `nookup[calls]` pour les appels. Le panel affiche le serveur comme démarré à la ligne `[nookup] Connected as …`.
 

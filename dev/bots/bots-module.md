@@ -1,6 +1,6 @@
 # <span style="color: #60A5FA;">🦀 Le module Rust</span>
 
-Le module `nookup` contient tout ce qu'il faut pour un bot. Si tu débutes, commence par [Créer un bot](bots.md).
+Si tu débutes, commence par [Créer un bot](bots.md). Le code du module est sur [GitHub](https://github.com/Nookup-Team/nookup-rs).
 
 Avant `bot.run()`, déclare ce que ton bot utilise avec `bot.permissions([...])`, et coche la même chose dans le portail. Sans ça, il s'arrête en disant ce qui manque. Voir [Permissions](bots.md).
 
@@ -199,7 +199,7 @@ bot.on_message(|ctx| async move {
 });
 ```
 
-Cette fonction reçoit les messages qui ne sont pas des commandes. Sans la permission **Lire tous les messages**, ce sont seulement les mentions, les réponses au bot et les commandes inconnues. Le bot ne reçoit jamais ses propres messages.
+Cette fonction reçoit les messages qui ne sont pas des commandes. Sans la permission « Lire tous les messages », ce sont seulement les mentions, les réponses au bot et les commandes inconnues. Le bot ne reçoit jamais ses propres messages.
 
 ## <span style="color: #60A5FA;">🔷 Messages privés</span>
 
@@ -314,7 +314,7 @@ Le module attend et réessaie tout seul quand le bot va un peu trop vite. Il se 
 
 ## <span style="color: #60A5FA;">🔷 Exemples complets</span>
 
-Le module est livré avec trois exemples : `ping` (le plus petit bot), `music` (un bot musical) et `tour` (toutes les fonctions, une commande chacune).
+Le dépôt contient trois [exemples](https://github.com/Nookup-Team/nookup-rs/tree/main/examples) : `ping` (le plus petit bot), `music` (un bot musical) et `tour` (une commande par fonction).
 
 ---
 

@@ -6,11 +6,11 @@ Les bots s'écrivent en Rust ou en Python avec le module `nookup`. Tu l'ajoutes 
 
 ## <span style="color: #60A5FA;">🔷 1. Créer le bot</span>
 
-1. Dans la page **Projets** du [portail développeurs](https://nookup.me/portal/projects), clique sur « Nouveau bot ».
-2. Choisis son pseudo : 3 à 16 caractères, lettres sans accent, chiffres et points. Nookup y ajoute un numéro : « MonBot » devient par exemple `@monbot.4821`. Sa photo, sa bannière et sa description se règlent ensuite dans **Informations générales**.
-3. Ouvre **Actions sensibles**, crée son jeton et copie-le. Il n'est affiché qu'une fois.
+1. Dans la page « Projets » du [portail développeurs](https://nookup.me/portal/projects), clique sur « Nouveau bot ».
+2. Choisis son pseudo : 3 à 16 caractères, lettres sans accent, chiffres et points. Nookup y ajoute un numéro : « MonBot » devient par exemple `@monbot.4821`. Sa photo, sa bannière et sa description se règlent ensuite dans « Informations générales ».
+3. Ouvre « Actions sensibles », crée son jeton et copie-le. Il n'est affiché qu'une fois.
 
-> Le jeton donne le contrôle total du bot. Ne le publie jamais, ne l'envoie à personne et ne le mets pas dans ton code. S'il a fuité, remplace-le dans **Actions sensibles** : l'ancien cesse de marcher aussitôt. Si le bot s'est déjà connecté, un code reçu par e-mail est demandé.
+> Le jeton donne le contrôle total du bot. Ne le publie jamais, ne l'envoie à personne et ne le mets pas dans ton code. S'il a fuité, remplace-le dans « Actions sensibles » : l'ancien cesse de marcher aussitôt. Si le bot s'est déjà connecté, un code reçu par e-mail est demandé.
 
 ## <span style="color: #60A5FA;">🔷 2. Préparer le projet</span>
 
@@ -63,7 +63,7 @@ Lance-le avec `cargo run`. La console affiche `[nookup] Connected as …`.
 
 ## <span style="color: #60A5FA;">🔷 4. L'ajouter à un groupe</span>
 
-1. Dans le portail, ouvre ton bot, page **Informations générales**.
+1. Dans le portail, ouvre ton bot, page « Informations générales ».
 2. Dans la carte « Inviter le bot », clique sur « Ajouter à un groupe ». Nookup s'ouvre avec la liste des groupes dont tu es propriétaire.
 3. Choisis le groupe, puis écris-y `!ping`, ou tape `/` et choisis `bonjour` : le bot répond.
 
@@ -71,8 +71,8 @@ Pour que d'autres l'ajoutent, partage son lien : `https://nookup.me/app/chats?bo
 
 Dans tous les cas, seul le propriétaire d'un groupe peut y ajouter un bot.
 
-- **Bot privé** : seuls son propriétaire et les membres de son équipe peuvent l'ajouter.
-- **Bot public** : tout le monde peut l'ajouter à ses groupes, avec son lien ou depuis son profil.
+- Bot privé : seuls son propriétaire et les membres de son équipe peuvent l'ajouter.
+- Bot public : tout le monde peut l'ajouter à ses groupes, avec son lien ou depuis son profil.
 
 Un groupe accepte 5 bots au maximum. Ils ne comptent pas dans la limite de membres.
 
@@ -80,8 +80,8 @@ Un groupe accepte 5 bots au maximum. Ils ne comptent pas dans la limite de membr
 
 Tout ce que fait un bot demande une permission. Il faut la donner à deux endroits :
 
-1. **Dans le portail**, page **Permissions** : coche les permissions dont ton bot a besoin.
-2. **Dans le code** : déclare la même liste avant `bot.run()`.
+1. Dans le portail, page « Permissions » : coche les permissions dont ton bot a besoin.
+2. Dans le code : déclare la même liste avant `bot.run()`.
 
 ```rust
 bot.permissions([Permission::SendMessages, Permission::JoinCalls, Permission::ShareScreen]);
@@ -89,23 +89,23 @@ bot.permissions([Permission::SendMessages, Permission::JoinCalls, Permission::Sh
 
 | Dans le portail | Dans le code | Dans l'API | Permet de |
 | --- | --- | --- | --- |
-| **Envoyer des messages** | `Permission::SendMessages` | `send_messages` | Écrire, répondre, modifier ses messages, réagir |
-| **Envoyer des fichiers** | `Permission::SendFiles` | `send_files` | Envoyer images, vidéos, sons et documents |
-| **Créer des sondages** | `Permission::CreatePolls` | `create_polls` | Lancer un sondage et le terminer |
-| **Lire tous les messages** | `Permission::ReadAllMessages` | `read_all_messages` | Recevoir tous les messages et lire l'historique. Sans elle : commandes, mentions et réponses au bot |
-| **Rejoindre les appels** | `Permission::JoinCalls` | `join_calls` | Entrer dans un appel, parler, diffuser du son, se déplacer |
-| **Partager un écran** | `Permission::ShareScreen` | `share_screen` | Diffuser une vidéo ou un stream dans un appel |
-| **Écouter les appels** | `Permission::ListenToCalls` | `listen_to_calls` | Recevoir la voix et les écrans partagés. Réservé aux bots vérifiés. Sans elle, le bot apparaît casque coupé dans l'appel |
-| **Gérer la room** | `Permission::ManageRooms` | `manage_rooms` | Changer de salle, utiliser l'enceinte, retirer quelqu'un de l'appel, si le chef de la room l'autorise aussi |
-| **Envoyer des messages privés** | `Permission::SendDirectMessages` | `send_direct_messages` | Écrire en privé aux personnes qui ont un groupe en commun avec lui, et recevoir leurs réponses |
-| **Supprimer des messages** | `Permission::DeleteMessages` | `delete_messages` | Supprimer les messages des autres, si le propriétaire du groupe l'autorise aussi |
-| **Expulser des membres** | `Permission::RemoveMembers` | `remove_members` | Retirer quelqu'un du groupe, si le propriétaire du groupe l'autorise aussi |
+| Envoyer des messages | `Permission::SendMessages` | `send_messages` | Écrire, répondre, modifier ses messages, réagir |
+| Envoyer des fichiers | `Permission::SendFiles` | `send_files` | Envoyer images, vidéos, sons et documents |
+| Créer des sondages | `Permission::CreatePolls` | `create_polls` | Lancer un sondage et le terminer |
+| Lire tous les messages | `Permission::ReadAllMessages` | `read_all_messages` | Recevoir tous les messages et lire l'historique. Sans elle : commandes, mentions et réponses au bot |
+| Rejoindre les appels | `Permission::JoinCalls` | `join_calls` | Entrer dans un appel, parler, diffuser du son, se déplacer |
+| Partager un écran | `Permission::ShareScreen` | `share_screen` | Diffuser une vidéo ou un stream dans un appel |
+| Écouter les appels | `Permission::ListenToCalls` | `listen_to_calls` | Recevoir la voix et les écrans partagés. Réservé aux bots vérifiés. Sans elle, le bot apparaît casque coupé dans l'appel |
+| Gérer la room | `Permission::ManageRooms` | `manage_rooms` | Changer de salle, utiliser l'enceinte, retirer quelqu'un de l'appel, si le chef de la room l'autorise aussi |
+| Envoyer des messages privés | `Permission::SendDirectMessages` | `send_direct_messages` | Écrire en privé aux personnes qui ont un groupe en commun avec lui, et recevoir leurs réponses |
+| Supprimer des messages | `Permission::DeleteMessages` | `delete_messages` | Supprimer les messages des autres, si le propriétaire du groupe l'autorise aussi |
+| Expulser des membres | `Permission::RemoveMembers` | `remove_members` | Retirer quelqu'un du groupe, si le propriétaire du groupe l'autorise aussi |
 
-Un nouveau bot a seulement **Envoyer des messages**. Partager un écran et écouter demandent aussi **Rejoindre les appels**. Les membres voient les permissions sur le profil du bot, et les personnes d'un appel sont prévenues quand un bot les écoute.
+Un nouveau bot a seulement « Envoyer des messages ». Partager un écran et écouter demandent aussi « Rejoindre les appels ». Les membres voient les permissions sur le profil du bot, et les personnes d'un appel sont prévenues quand un bot les écoute.
 
 ### <span style="color: #60A5FA;">🔶 Écouter un appel</span>
 
-Seul un bot vérifié peut écouter. Coche **Écouter les appels** avant de demander la vérification : le formulaire te demande alors pourquoi ton bot en a besoin. Tant qu'il n'est pas vérifié, la case reste sans effet. S'il déclare `Permission::ListenToCalls` dans son code, il s'arrête au démarrage avec le code `verification_required`.
+Seul un bot vérifié peut écouter. Coche « Écouter les appels » avant de demander la vérification : le formulaire te demande alors pourquoi ton bot en a besoin. Tant qu'il n'est pas vérifié, la case reste sans effet. S'il déclare `Permission::ListenToCalls` dans son code, il s'arrête au démarrage avec le code `verification_required`.
 
 ### <span style="color: #60A5FA;">🔶 Dans chaque groupe, le propriétaire choisit</span>
 
@@ -125,7 +125,7 @@ if !ctx.info().await?.permissions.send_files {
 
 Un bot peut toujours supprimer ses propres messages. Pour ceux des autres, il faut deux accords :
 
-1. La case **Supprimer des messages** dans le portail.
+1. La case « Supprimer des messages » dans le portail.
 2. L'accord du propriétaire du groupe. Cette permission est décochée au départ. Il peut l'activer en ajoutant le bot, ou plus tard : dans la liste des membres du groupe, il reste appuyé sur le bot (clic droit sur ordinateur), puis choisit « Régler les permissions ».
 
 L'accord vaut pour ce groupe seulement. Il s'arrête si le bot quitte le groupe ou si le groupe change de propriétaire.
@@ -136,7 +136,7 @@ Les messages du propriétaire du groupe sont compris dans son accord : le bot pe
 
 ### <span style="color: #60A5FA;">🔶 Expulser quelqu'un du groupe</span>
 
-Il faut les deux mêmes accords : la case **Expulser des membres** dans le portail, puis celui du propriétaire du groupe, décoché au départ. Le bot retire alors une personne avec son identifiant :
+Il faut les deux mêmes accords : la case « Expulser des membres » dans le portail, puis celui du propriétaire du groupe, décoché au départ. Le bot retire alors une personne avec son identifiant :
 
 ```rust
 ctx.remove_member(&personne.id).await?;
@@ -153,7 +153,7 @@ La personne est prévenue, et le groupe voit que c'est le bot qui l'a retirée. 
 
 ### <span style="color: #60A5FA;">🔶 S'il manque une permission</span>
 
-Le bot s'arrête tout de suite et dit laquelle. Par exemple, si **Partager un écran** n'est pas coché dans le portail :
+Le bot s'arrête tout de suite et dit laquelle. Par exemple, si « Partager un écran » n'est pas coché dans le portail :
 
 ```
 Error: This bot cannot start: this permission is turned off in the developer portal: "Share a screen" (share_screen). Turn it on, under Bot > Permissions, then start the bot again. (missing_permissions, HTTP 403)
@@ -165,7 +165,7 @@ N'active que ce dont ton bot a besoin : tu devras justifier chaque permission po
 
 ## <span style="color: #60A5FA;">🔷 Vérification</span>
 
-Un nouveau bot peut être dans 20 groupes au maximum. Pour aller plus loin, il doit être vérifié. Dans le portail, la page **Vérification** montre les critères à remplir. Ton bot doit :
+Un nouveau bot peut être dans 20 groupes au maximum. Pour aller plus loin, il doit être vérifié. Dans le portail, la page « Vérification » montre les critères à remplir. Ton bot doit :
 
 - être dans des groupes d'au moins 3 propriétaires différents : plusieurs groupes de la même personne ne comptent qu'une fois ;
 - avoir un lien vers ses conditions d'utilisation ;
@@ -174,9 +174,9 @@ Un nouveau bot peut être dans 20 groupes au maximum. Pour aller plus loin, il d
 - être public ;
 - ne pas contenir de langage grossier, offensant ou choquant dans son nom, sa description ou ses commandes. C'est vérifié automatiquement. Si un mot normal est refusé par erreur, écris à l'équipe Nookup.
 
-Les deux liens se mettent dans **Informations générales**, carte « Liens légaux ».
+Les deux liens se mettent dans « Informations générales », carte « Liens légaux ».
 
-Quand tout est coché, le bouton **Remplir le formulaire** se débloque. Tu expliques le but de ton bot, pourquoi il a besoin de chaque permission cochée et comment il évite le spam, puis l'équipe Nookup examine ta demande. En attendant sa réponse, tu ne peux pas modifier les permissions. La page disparaît une fois ton bot vérifié.
+Quand tout est coché, le bouton « Remplir le formulaire » se débloque. Tu expliques le but de ton bot, pourquoi il a besoin de chaque permission cochée et comment il évite le spam, puis l'équipe Nookup examine ta demande. En attendant sa réponse, tu ne peux pas modifier les permissions. La page disparaît une fois ton bot vérifié.
 
 Un bot vérifié :
 
@@ -189,7 +189,7 @@ Ensuite, changer son pseudo ou ajouter une permission demande l'accord de l'équ
 
 ## <span style="color: #60A5FA;">🔷 Explorer</span>
 
-Explorer présente les bots que tout le monde peut ajouter à ses groupes. Une fois ton bot vérifié, sa **Page Explorer** apparaît dans le portail. Tu y règles :
+Explorer présente les bots que tout le monde peut ajouter à ses groupes. Une fois ton bot vérifié, sa « Page Explorer » apparaît dans le portail. Tu y règles :
 
 - la bannière ;
 - la phrase de présentation, la catégorie et la description ;

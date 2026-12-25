@@ -68,7 +68,7 @@ Un message privé n'accepte ni sondage, ni embed, ni bouton. Dans la réponse, `
 | Adresse | Rôle |
 | --- | --- |
 | `POST /groups/{groupe}/messages` | Envoyer un message |
-| `GET /groups/{groupe}/messages` | L'historique : `?limit=50&before={message}`. Permission **Lire tous les messages** |
+| `GET /groups/{groupe}/messages` | L'historique : `?limit=50&before={message}`. Permission « Lire tous les messages » |
 | `GET /groups/{groupe}/messages/{message}` | Un message |
 | `PATCH /groups/{groupe}/messages/{message}` | Modifier un message du bot : `{"text": "…"}` |
 | `DELETE /groups/{groupe}/messages/{message}` | Supprimer un message du bot, ou de quelqu'un d'autre avec la permission `delete_messages` et l'accord du propriétaire du groupe |
@@ -235,7 +235,7 @@ Nookup envoie un ping toutes les 25 secondes. Les événements manqués pendant 
 
 ## <span style="color: #60A5FA;">🔷 Appels</span>
 
-`wss://nookup.me/api/bot/v1/call?g={groupe}` fait entrer le bot dans l'appel. Le son et l'image y passent chiffrés de bout en bout, avec un échange de clés entre les participants. C'est la partie la plus longue à écrire soi-même : passe par le module Rust, dont le code est lisible.
+`wss://nookup.me/api/bot/v1/call?g={groupe}` fait entrer le bot dans l'appel. Le son et l'image y passent chiffrés de bout en bout, avec un échange de clés entre les participants. C'est la partie la plus longue à écrire soi-même : passe par un module, ou lis le code en [Rust](https://github.com/Nookup-Team/nookup-rs) ou en [Python](https://github.com/Nookup-Team/nookup-py).
 
 Les déplacements sont de simples messages JSON :
 
