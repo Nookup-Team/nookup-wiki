@@ -130,7 +130,7 @@ Un bot peut toujours supprimer ses propres messages. Pour ceux des autres, il fa
 
 L'accord vaut pour ce groupe seulement. Il s'arrête si le bot quitte le groupe ou si le groupe change de propriétaire.
 
-Un bot supprime un message à la fois, et seulement ceux de moins de 14 jours. Il n'y a pas de quota : s'il va trop vite, Nookup le ralentit et l'erreur `deletion_limit` donne le temps à attendre. Compte environ 100 suppressions de suite, puis 8 par seconde, un peu moins quand les serveurs sont très chargés.
+Un bot supprime un message à la fois, et seulement ceux de moins de 14 jours. Il n'y a pas de quota par heure, seulement un délai de 0,15 seconde entre deux suppressions, un peu plus quand les serveurs sont très chargés. Tu n'as rien à prévoir dans ton code : si tu en envoies plusieurs d'un coup, elles attendent leur tour et passent une par une. Au-delà de 10 secondes d'attente, l'erreur `deletion_limit` donne le temps à attendre.
 
 Les messages du propriétaire du groupe sont compris dans son accord : le bot peut les supprimer aussi.
 

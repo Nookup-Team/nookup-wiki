@@ -75,7 +75,7 @@ Toutes les erreurs de l'API ont la même forme :
 | `direct_message_refused` | 403 | La personne n'accepte pas les messages privés de ce bot | N'insiste pas. Réponds-lui dans le groupe |
 | `direct_message_limit` | 429 | Trop de messages privés sans réponse, ou trop de personnes contactées en une heure | Attends `retry_after` secondes, ou que la personne réponde |
 | `invalid_direct_message` | 400 | Un message privé contient un sondage, un embed ou un bouton | Envoie seulement du texte et des fichiers |
-| `deletion_limit` | 429 | Trop de suppressions d'un coup | Attends `retry_after` secondes |
+| `deletion_limit` | 429 | Trop de suppressions en attente, plus de 10 secondes | Attends `retry_after` secondes |
 | `removal_not_allowed` | 403 | Le propriétaire du groupe n'a pas autorisé le bot à expulser des membres, ou l'accord a été retiré | Demande-lui de l'activer : appui long ou clic droit sur le bot dans la liste des membres, puis « Régler les permissions ». `permissions.remove_members` du groupe dit si c'est fait |
 | `member_not_removable` | 403 | La personne est le propriétaire du groupe, ou c'est un bot | Un bot ne peut pas les expulser |
 | `removal_limit` | 429 | Trop d'expulsions | Attends `retry_after` secondes |
