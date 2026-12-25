@@ -125,16 +125,11 @@ if !ctx.info().await?.permissions.send_files {
 Un bot peut toujours supprimer ses propres messages. Pour ceux des autres, il faut deux accords :
 
 1. La case **Supprimer des messages** dans le portail.
-2. L'accord du propriétaire du groupe. Cette permission est décochée au départ. Il peut l'activer juste après avoir ajouté le bot, ou plus tard : dans la liste des membres du groupe, il clique sur le bot, marqué « Régler les permissions ».
+2. L'accord du propriétaire du groupe. Cette permission est décochée au départ. Il peut l'activer en ajoutant le bot, ou plus tard : dans la liste des membres du groupe, il clique sur le bot, marqué « Régler les permissions ».
 
 L'accord vaut pour ce groupe seulement. Il s'arrête si le bot quitte le groupe ou si le groupe change de propriétaire.
 
-Pour qu'un bot ne puisse pas vider un groupe :
-
-- il supprime un message à la fois, 5 de suite, puis un toutes les 5 secondes ;
-- 30 messages par heure et par groupe au plus, et 300 par heure dans tous ses groupes ;
-- après 100 messages en 24 heures dans un groupe, l'accord est retiré et le propriétaire est prévenu ;
-- jamais les messages de plus de 7 jours.
+Un bot supprime un message à la fois, et seulement ceux de moins de 14 jours. Il n'y a pas de quota : s'il va trop vite, Nookup le ralentit et l'erreur `deletion_limit` donne le temps à attendre. Compte environ 100 suppressions de suite, puis 8 par seconde, un peu moins quand les serveurs sont très chargés.
 
 Les messages du propriétaire du groupe sont compris dans son accord : le bot peut les supprimer aussi.
 

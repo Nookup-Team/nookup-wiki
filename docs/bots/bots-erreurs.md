@@ -71,11 +71,11 @@ Toutes les erreurs de l'API ont la même forme :
 | `not_your_message` | 403 | Le bot veut modifier le message de quelqu'un d'autre | Il ne peut modifier que les siens |
 | `permission_refused` | 403 | Le propriétaire du groupe a décoché cette permission pour ce groupe | `missing` dit laquelle. Demande-lui de la réactiver sur le profil du bot, ou fais autrement |
 | `deletion_not_allowed` | 403 | Le propriétaire du groupe n'a pas autorisé le bot à supprimer des messages, ou l'accord a été retiré | Demande-lui de l'activer sur le profil du bot, dans le groupe. `permissions.delete_messages` du groupe dit si c'est fait |
-| `message_too_old` | 403 | Le message a plus de 7 jours | Un bot ne peut plus le supprimer |
+| `message_too_old` | 403 | Le message a plus de 14 jours | Un bot ne peut plus le supprimer |
 | `direct_message_refused` | 403 | La personne n'accepte pas les messages privés de ce bot | N'insiste pas. Réponds-lui dans le groupe |
 | `direct_message_limit` | 429 | Trop de messages privés sans réponse, ou trop de personnes contactées en une heure | Attends `retry_after` secondes, ou que la personne réponde |
 | `invalid_direct_message` | 400 | Un message privé contient un sondage, un embed ou un bouton | Envoie seulement du texte et des fichiers |
-| `deletion_limit` | 429 | Trop de suppressions | Attends `retry_after` secondes |
+| `deletion_limit` | 429 | Trop de suppressions d'un coup | Attends `retry_after` secondes |
 | `missing_permission` | 403 | L'action demande une permission décochée. `missing` donne son nom | Coche-la dans le portail, page Permissions |
 | `missing_read_permission` | 403 | L'action demande la permission **Lire tous les messages** | Active-la dans le portail, page Permissions |
 | `invalid_poll` | 400 | La question, les choix ou la durée ne conviennent pas | Question de 300 caractères, 1 à 10 choix de 55 caractères, et une durée de la liste |
