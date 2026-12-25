@@ -69,8 +69,8 @@ Toutes les erreurs de l'API ont la même forme :
 | `invalid_reply` | 400 | Le message auquel tu réponds n'existe pas dans ce groupe | Envoie le message sans `reply_to` |
 | `invalid_attachments` | 400 | Plus de 10 fichiers, ou un fichier inconnu ou déjà utilisé | Envoie chaque fichier de nouveau avant de l'utiliser |
 | `not_your_message` | 403 | Le bot veut modifier le message de quelqu'un d'autre | Il ne peut modifier que les siens |
-| `permission_refused` | 403 | Le propriétaire du groupe a décoché cette permission pour ce groupe | `missing` dit laquelle. Demande-lui de la réactiver sur le profil du bot, ou fais autrement |
-| `deletion_not_allowed` | 403 | Le propriétaire du groupe n'a pas autorisé le bot à supprimer des messages, ou l'accord a été retiré | Demande-lui de l'activer sur le profil du bot, dans le groupe. `permissions.delete_messages` du groupe dit si c'est fait |
+| `permission_refused` | 403 | Le propriétaire du groupe a décoché cette permission pour ce groupe | `missing` dit laquelle. Demande-lui de la réactiver : appui long ou clic droit sur le bot dans la liste des membres, puis « Régler les permissions ». Sinon, fais autrement |
+| `deletion_not_allowed` | 403 | Le propriétaire du groupe n'a pas autorisé le bot à supprimer des messages, ou l'accord a été retiré | Demande-lui de l'activer : appui long ou clic droit sur le bot dans la liste des membres, puis « Régler les permissions ». `permissions.delete_messages` du groupe dit si c'est fait |
 | `message_too_old` | 403 | Le message a plus de 14 jours | Un bot ne peut plus le supprimer |
 | `direct_message_refused` | 403 | La personne n'accepte pas les messages privés de ce bot | N'insiste pas. Réponds-lui dans le groupe |
 | `direct_message_limit` | 429 | Trop de messages privés sans réponse, ou trop de personnes contactées en une heure | Attends `retry_after` secondes, ou que la personne réponde |

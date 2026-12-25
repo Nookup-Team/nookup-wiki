@@ -125,7 +125,7 @@ if !ctx.info().await?.permissions.send_files {
 Un bot peut toujours supprimer ses propres messages. Pour ceux des autres, il faut deux accords :
 
 1. La case **Supprimer des messages** dans le portail.
-2. L'accord du propriétaire du groupe. Cette permission est décochée au départ. Il peut l'activer en ajoutant le bot, ou plus tard : dans la liste des membres du groupe, il clique sur le bot, marqué « Régler les permissions ».
+2. L'accord du propriétaire du groupe. Cette permission est décochée au départ. Il peut l'activer en ajoutant le bot, ou plus tard : dans la liste des membres du groupe, il reste appuyé sur le bot (clic droit sur ordinateur), puis choisit « Régler les permissions ».
 
 L'accord vaut pour ce groupe seulement. Il s'arrête si le bot quitte le groupe ou si le groupe change de propriétaire.
 
