@@ -125,7 +125,19 @@ appel.set_collisions(Collisions::ALL)?; // comme au départ
 
 ## <span style="color: #60A5FA;">🔷 Gérer la room</span>
 
-Le chef de la room doit d'abord autoriser le bot, dans les réglages de la room. Il peut retirer cet accord à tout moment, et l'accord prend fin quand le bot quitte l'appel.
+Le chef de la room doit d'abord autoriser le bot. Si `Permission::ManageRooms` est activée, Nookup le lui demande tout seul quand le bot rejoint l'appel : une fenêtre s'ouvre avec « Accepter » et « Refuser ». Il peut changer d'avis à tout moment dans les réglages de la room, et l'accord prend fin quand le bot quitte l'appel.
+
+`wait_for_room` attend sa réponse, ici une minute au plus :
+
+```rust
+let appel = ctx.join_call().await?;
+if !appel.wait_for_room(Duration::from_secs(60)).await? {
+    ctx.reply("Le chef de la room n'a pas donné son accord.").await?;
+    return Ok(());
+}
+```
+
+Après un refus, la fenêtre ne se rouvre pas pour ce bot pendant une minute, même s'il quitte l'appel et revient.
 
 | | |
 | --- | --- |
@@ -162,6 +174,16 @@ appel.speaker_loop(true)?;
 ```
 
 L'enceinte lit les musiques de la bibliothèque du bot (`upload_music`, `music`, `delete_music`) et celles de Nookup (`speaker_play_builtin`). Il existe aussi `speaker_pause`, `speaker_resume`, `speaker_seek` et `speaker_stop`.
+
+Pour une radio en ligne ou un autre son en direct, utilise `speaker_live` avec le nom à afficher :
+
+```rust
+let radio = appel.speaker_live("France Inter", "https://icecast.radiofrance.fr/franceinter-midfi.mp3").await?;
+```
+
+Le son sort de l'enceinte : il baisse avec la distance, et le chef de la room peut le mettre en pause ou changer son volume. Il s'arrête avec `radio.stop()`, ou quand quelqu'un met une autre musique. Un bot joue un seul son à la fois : `speaker_live` remplace ce que jouait `play`.
+
+En Python, ces deux fonctions s'appellent `wait_for_room` et `speaker_live` ; en Node.js, `waitForRoom` et `speakerLive`.
 
 La différence avec `play` : l'enceinte est posée dans la room et tout le monde peut voir ce qu'elle joue ; `play` est la voix du bot.
 
