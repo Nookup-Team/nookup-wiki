@@ -2,7 +2,7 @@
 
 Un bot est un membre de groupe piloté par ton programme. Il envoie des messages, des fichiers et des sondages, répond aux commandes, rejoint les appels et peut gérer une room. Tu l'héberges où tu veux : ton ordinateur, un VPS ou un panel comme Pterodactyl.
 
-Les bots s'écrivent en Rust ou en Python avec le module `nookup`. Tu l'ajoutes à ton projet et il s'occupe du reste : connexion, reconnexion, limites de vitesse et chiffrement des appels.
+Les bots s'écrivent en Rust, en Python ou en Node.js avec le module `nookup`. Tu l'ajoutes à ton projet et il s'occupe du reste : connexion, reconnexion, limites de vitesse et chiffrement des appels.
 
 ## <span style="color: #60A5FA;">🔷 1. Créer le bot</span>
 
@@ -14,7 +14,7 @@ Les bots s'écrivent en Rust ou en Python avec le module `nookup`. Tu l'ajoutes 
 
 ## <span style="color: #60A5FA;">🔷 2. Préparer le projet</span>
 
-Cette page prend l'exemple de Rust. En Python, les étapes 2 et 3 sont dans [Le module Python](bots-python.md).
+Cette page prend l'exemple de Rust. Pour les autres langages, les étapes 2 et 3 sont dans [Le module Python](bots-python.md) et [Le module Node.js](bots-node.md).
 
 Installe [Rust](https://rustup.rs), puis :
 
@@ -236,6 +236,7 @@ L'équipe Nookup peut retirer un bot d'Explorer. Il faut alors lui faire une dem
 
 - [Le module Rust](bots-module.md) : messages, fichiers, sondages, événements
 - [Le module Python](bots-python.md) : la même chose en Python
+- [Le module Node.js](bots-node.md) : la même chose en JavaScript ou en TypeScript
 - [Appels et rooms](bots-appels.md) : son, écoute, partage d'écran, enceinte
 - [Héberger un bot](bots-hebergement.md) : Pterodactyl, Pelican, VPS
 - [L'API des bots](bots-api.md) : chaque adresse, les événements et les limites

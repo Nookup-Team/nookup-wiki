@@ -20,7 +20,7 @@ Toutes les erreurs de l'API ont la même forme :
 - `retry_after` n'existe que pour les limites : le nombre de secondes à attendre.
 - `request_id` nous aide à retrouver la requête si tu nous signales un problème.
 
-`erreur.code()` donne le code avec le module Rust, `erreur.code` avec le module Python.
+`erreur.code()` donne le code avec le module Rust, `erreur.code` avec les modules Python et Node.js.
 
 ## <span style="color: #60A5FA;">🔷 Jeton et accès</span>
 
@@ -134,7 +134,7 @@ Toutes les erreurs de l'API ont la même forme :
 
 ## <span style="color: #60A5FA;">🔷 Erreurs des modules</span>
 
-Ces erreurs viennent du module, sans passer par l'API. Elles n'ont pas de code. Le tableau donne les noms en Rust. En Python, ce sont `ConfigError`, `NetworkError`, `MediaError`, `CallClosed`, `NotRoomManager` et `MissingPermission`.
+Ces erreurs viennent du module, sans passer par l'API. Elles n'ont pas de code. Le tableau donne les noms en Rust. En Python et en Node.js, ce sont `ConfigError`, `NetworkError`, `MediaError`, `CallClosed`, `NotRoomManager` et `MissingPermission`.
 
 | Erreur | Ce que ça veut dire | Que faire |
 | --- | --- | --- |
