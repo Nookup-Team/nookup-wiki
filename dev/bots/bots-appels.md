@@ -183,6 +183,14 @@ let radio = appel.speaker_live("France Inter", "https://icecast.radiofrance.fr/f
 
 Le son sort de l'enceinte : il baisse avec la distance, et le chef de la room peut le mettre en pause ou changer son volume. Il s'arrête avec `radio.stop()`, ou quand quelqu'un met une autre musique. Un bot joue un seul son à la fois : `speaker_live` remplace ce que jouait `play`.
 
+Pendant un direct, les boutons suivant et précédent de l'enceinte préviennent le bot, qui choisit quoi mettre ensuite :
+
+```rust
+CallEvent::SpeakerSkipped { forward } => println!("{}", if forward { "suivant" } else { "précédent" }),
+```
+
+En Python et en Node.js, l'événement s'appelle `skip`, avec `forward`.
+
 En Python, ces deux fonctions s'appellent `wait_for_room` et `speaker_live` ; en Node.js, `waitForRoom` et `speakerLive`.
 
 La différence avec `play` : l'enceinte est posée dans la room et tout le monde peut voir ce qu'elle joue ; `play` est la voix du bot.
