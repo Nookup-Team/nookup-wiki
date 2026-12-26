@@ -39,7 +39,13 @@ Et tout ce que le bot peut faire dans ce groupe :
 | `ctx.info()` | Le groupe : nom, nombre de membres, propriétaire |
 | `ctx.members()` | La liste des membres |
 | `ctx.remove_member(id)` | Expulser quelqu'un, avec `Permission::RemoveMembers` et l'accord du propriétaire du groupe |
+| `ctx.ban_member(id, durée)` | Bannir quelqu'un, avec `Permission::BanMembers` et le même accord. `None` : sans limite de durée |
+| `ctx.unban_member(id)` | Débannir |
+| `ctx.bans()` | Les personnes bannies |
+| `ctx.mute_member(id, durée)` | Rendre muet, avec `Permission::MuteMembers` et le même accord |
+| `ctx.unmute_member(id)` | Rendre la parole |
 | `ctx.author_is_owner()` | L'auteur est-il le propriétaire du groupe ? |
+| `ctx.author_is_admin()` | L'auteur est-il administrateur ou propriétaire du groupe ? |
 | `ctx.join_call()` | Rejoindre l'appel |
 | `ctx.join_call_deafened()` | Rejoindre l'appel casque coupé |
 | `ctx.leave()` | Quitter le groupe |

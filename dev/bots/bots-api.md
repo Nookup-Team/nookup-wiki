@@ -56,12 +56,19 @@ Un message privé n'accepte ni sondage, ni embed, ni bouton. Dans la réponse, `
 
 | Adresse | Rôle |
 | --- | --- |
-| `GET /groups/{groupe}` | Nom, propriétaire, nombre de membres et de bots, appel en cours. `permissions` : ce que le propriétaire laisse au bot dans ce groupe |
-| `GET /groups/{groupe}/members` | Ses membres, avec leur statut : `online`, `idle`, `dnd` ou `offline` |
+| `GET /groups/{groupe}` | Nom, propriétaire, administrateurs (`admin_ids`), nombre de membres et de bots, appel en cours. `permissions` : ce que le propriétaire laisse au bot dans ce groupe |
+| `GET /groups/{groupe}/members` | Ses membres, avec leur statut : `online`, `idle`, `dnd` ou `offline`. `admin` : administrateur du groupe. `muted` et `muted_until` : personne muette, et jusqu'à quand. `null` : sans limite |
 | `DELETE /groups/{groupe}/members/{id}` | Expulser quelqu'un, avec la permission `remove_members` et l'accord du propriétaire du groupe |
+| `GET /groups/{groupe}/bans` | Les personnes bannies : `user`, `banned_by`, `created_at` et `until`. Permission `ban_members` et accord du propriétaire, comme pour les deux suivantes |
+| `PUT /groups/{groupe}/bans/{id}` | Bannir un membre : `{"duration": 604800}` |
+| `DELETE /groups/{groupe}/bans/{id}` | Débannir |
+| `PUT /groups/{groupe}/mutes/{id}` | Rendre muet un membre : `{"duration": 3600}`. Permission `mute_members` et accord du propriétaire |
+| `DELETE /groups/{groupe}/mutes/{id}` | Rendre la parole |
 | `GET /groups/{groupe}/call` | Les personnes dans l'appel |
 | `POST /groups/{groupe}/typing` | Montrer que le bot écrit |
 | `DELETE /groups/{groupe}` | Quitter le groupe |
+
+`duration` est un nombre entier de secondes, de `60` à `31536000` (un an). Sans `duration`, il n'y a pas de limite.
 
 ## <span style="color: #60A5FA;">🔷 Messages</span>
 
@@ -215,11 +222,13 @@ Ouvre une connexion WebSocket sur `wss://nookup.me/api/bot/v1/gateway?permission
 | `modal.submit` | Quelqu'un remplit une fenêtre du bot |
 | `reaction.add`, `reaction.remove` | Une réaction est ajoutée ou retirée |
 | `poll.vote`, `poll.end` | Quelqu'un vote, ou un sondage se termine |
-| `member.join`, `member.leave` | Quelqu'un arrive dans le groupe ou le quitte |
+| `member.join`, `member.leave` | Quelqu'un arrive dans le groupe ou le quitte. `banned` vaut `true` après un bannissement |
+| `member.unban` | Quelqu'un est débanni avant la fin de son bannissement |
+| `member.mute`, `member.unmute` | Quelqu'un est rendu muet, ou retrouve la parole avant la fin. `until` donne la fin, ou `null` |
 | `group.join`, `group.leave`, `group.update` | Le bot est ajouté ou retiré, ou le groupe change |
 | `call.start`, `call.update`, `call.end` | Un appel commence, change ou se termine |
 
-Nookup envoie un ping toutes les 25 secondes. Les événements manqués pendant une coupure ne sont pas renvoyés.
+Quand le bot bannit, expulse ou rend muet lui-même, il ne reçoit pas l'événement. Nookup envoie un ping toutes les 25 secondes. Les événements manqués pendant une coupure ne sont pas renvoyés.
 
 ### <span style="color: #60A5FA;">🔶 Codes de fermeture</span>
 
@@ -265,6 +274,8 @@ Chaque limite autorise une petite rafale, puis un rythme régulier.
 | Personnes contactées en privé | 20 par heure | 200 pour un bot vérifié |
 | Fichiers | 20 | 1 toutes les 2 secondes |
 | Réactions | 10 | 2 par seconde |
+| Expulsions et bannissements, par groupe | 3 | 1 toutes les 10 secondes, et 10 par heure |
+| Personnes rendues muettes, par groupe | 5 | 1 toutes les 10 secondes |
 | Historique | 20 | 2 par seconde |
 | Biographie | 5 | 1 par minute |
 | Musiques | 10 | 1 toutes les 10 secondes |

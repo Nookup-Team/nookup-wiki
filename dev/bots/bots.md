@@ -100,6 +100,8 @@ bot.permissions([Permission::SendMessages, Permission::JoinCalls, Permission::Sh
 | Envoyer des messages privés | `Permission::SendDirectMessages` | `send_direct_messages` | Écrire en privé aux personnes qui ont un groupe en commun avec lui, et recevoir leurs réponses |
 | Supprimer des messages | `Permission::DeleteMessages` | `delete_messages` | Supprimer les messages des autres, si le propriétaire du groupe l'autorise aussi |
 | Expulser des membres | `Permission::RemoveMembers` | `remove_members` | Retirer quelqu'un du groupe, si le propriétaire du groupe l'autorise aussi |
+| Bannir des membres | `Permission::BanMembers` | `ban_members` | Bannir et débannir, si le propriétaire du groupe l'autorise aussi |
+| Rendre muet des membres | `Permission::MuteMembers` | `mute_members` | Rendre muet et rendre la parole, si le propriétaire du groupe l'autorise aussi |
 
 Un nouveau bot a seulement « Envoyer des messages ». Partager un écran et écouter demandent aussi « Rejoindre les appels ». Les membres voient les permissions sur le profil du bot, et les personnes d'un appel sont prévenues quand un bot les écoute.
 
@@ -144,12 +146,38 @@ ctx.remove_member(&personne.id).await?;
 
 La personne est prévenue, et le groupe voit que c'est le bot qui l'a retirée. Rien n'empêche de l'ajouter à nouveau.
 
-- Un bot ne peut jamais expulser le propriétaire du groupe, un autre bot ni lui-même.
+- Un bot ne peut jamais expulser le propriétaire du groupe, un administrateur, un autre bot ni lui-même.
 - Il expulse 3 personnes de suite, puis une toutes les 10 secondes.
-- 10 personnes par heure et par groupe au plus, et 100 par heure dans tous ses groupes.
+- 10 personnes par heure et par groupe au plus, et 100 par heure dans tous ses groupes. Les bannissements comptent aussi.
 - Après 30 personnes en 24 heures dans un groupe, l'accord est retiré et le propriétaire est prévenu.
 
-> Vérifie toujours qui lance ta commande, par exemple avec `ctx.author_is_owner()` : sinon, n'importe quel membre pourrait faire expulser les autres.
+> Vérifie toujours qui lance ta commande, par exemple avec `ctx.author_is_admin()` : sinon, n'importe quel membre pourrait faire expulser les autres.
+
+### <span style="color: #60A5FA;">🔶 Bannir quelqu'un ou le rendre muet</span>
+
+Là aussi, il faut deux accords : la case dans le portail, puis celui du propriétaire du groupe, décoché au départ. Bannir et rendre muet sont deux permissions séparées.
+
+```rust
+use std::time::Duration;
+
+ctx.ban_member(&personne.id, Duration::from_secs(7 * 86_400)).await?;
+ctx.unban_member(&personne.id).await?;
+
+ctx.mute_member(&personne.id, None).await?;
+ctx.unmute_member(&personne.id).await?;
+```
+
+La durée va d'une minute à un an. Avec `None`, il n'y a pas de limite.
+
+- Une personne bannie quitte le groupe. Personne ne peut l'ajouter à nouveau avant la fin du bannissement, même pas le propriétaire : il faut d'abord la débannir.
+- Une personne muette ne peut plus écrire, réagir, ni utiliser son micro, sa caméra ou son partage d'écran en appel. Elle peut toujours lire et écouter.
+- Un bot ne peut viser ni le propriétaire du groupe, ni un administrateur, ni un bot.
+- Les bannissements comptent dans les mêmes limites que les expulsions. Au-delà de 30 personnes en 24 heures dans un groupe, le bot perd les deux accords.
+- Un bot rend muettes 5 personnes de suite, puis une toutes les 10 secondes.
+
+`ctx.bans()` donne la liste des personnes bannies.
+
+Il faut le module Rust 0.4 : si ton projet date d'avant, écris `nookup = "0.4"` dans `Cargo.toml`. Si ton code lit `Event::MemberLeave` champ par champ, ajoute `..` à la fin.
 
 ### <span style="color: #60A5FA;">🔶 S'il manque une permission</span>
 
