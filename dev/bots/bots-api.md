@@ -1,6 +1,6 @@
 # <span style="color: #60A5FA;">📚 L'API des bots</span>
 
-Les modules [Rust](bots-module.md) et [Python](bots-python.md) utilisent cette API pour toi. Cette page sert à comprendre ce qu'ils font ou à appeler l'API directement.
+Les modules [Rust](bots-module.md), [Python](bots-python.md) et [Node.js](bots-node.md) utilisent cette API pour toi. Cette page sert à comprendre ce qu'ils font ou à appeler l'API directement.
 
 ## <span style="color: #60A5FA;">🔷 Requêtes</span>
 

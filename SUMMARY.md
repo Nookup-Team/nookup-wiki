@@ -23,6 +23,7 @@
 * **[🤖 | Créer un bot](dev/bots/bots.md)**
 * **[🦀 | Le module Rust](dev/bots/bots-module.md)**
 * **[🐍 | Le module Python](dev/bots/bots-python.md)**
+* **[🟩 | Le module Node.js](dev/bots/bots-node.md)**
 * **[📞 | Appels et rooms](dev/bots/bots-appels.md)**
 * **[🖥️ | Héberger un bot](dev/bots/bots-hebergement.md)**
 * **[📚 | L'API des bots](dev/bots/bots-api.md)**
