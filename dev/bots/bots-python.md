@@ -63,8 +63,16 @@ Chaque fonction s'écrit avec `async def`, et chaque appel à Nookup avec `await
 | `ctx.typing()` | Montrer que le bot écrit |
 | `ctx.members()` | Les membres du groupe |
 | `ctx.remove_member(personne)` | Expulser quelqu'un, avec `Permission.REMOVE_MEMBERS` et l'accord du propriétaire du groupe |
+| `ctx.ban_member(personne, timedelta(days=7))` | Bannir quelqu'un, avec `Permission.BAN_MEMBERS` et le même accord. La durée peut aussi être en secondes. Sans elle, il n'y a pas de limite |
+| `ctx.unban_member(personne)` | Débannir |
+| `ctx.bans()` | Les personnes bannies |
+| `ctx.mute_member(personne, 600)` | Rendre muet, avec `Permission.MUTE_MEMBERS` et le même accord |
+| `ctx.unmute_member(personne)` | Rendre la parole |
 | `ctx.join_call(deafened=True)` | Rejoindre l'appel casque coupé. Ensuite : `appel.set_deafened(False)` et `appel.set_muted(True)` |
 | `ctx.author_is_owner()` | L'auteur est-il le propriétaire du groupe ? |
+| `ctx.author_is_admin()` | L'auteur est-il administrateur ou propriétaire du groupe ? |
+
+Bannir et rendre muet demandent le module 0.3.0 ou plus récent : lance `pip install -U nookup` si besoin.
 
 `ctx.rest` contient ce qui suit la commande, et `ctx.args` la même chose découpée à chaque espace. `ctx.client.http` donne accès à toute l'[API](bots-api.md).
 
