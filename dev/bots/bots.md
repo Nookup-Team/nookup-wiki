@@ -64,12 +64,12 @@ Lance-le avec `cargo run`. La console affiche `[nookup] Connected as …`.
 ## <span style="color: #60A5FA;">🔷 4. L'ajouter à un groupe</span>
 
 1. Dans le portail, ouvre ton bot, page « Informations générales ».
-2. Dans la carte « Inviter le bot », clique sur « Ajouter à un groupe ». Nookup s'ouvre avec la liste des groupes dont tu es propriétaire.
+2. Dans la carte « Inviter le bot », clique sur « Ajouter à un groupe ». Nookup s'ouvre avec la liste des groupes dont tu es propriétaire ou administrateur.
 3. Choisis le groupe, puis écris-y `!ping`, ou tape `/` et choisis `bonjour` : le bot répond.
 
 Pour que d'autres l'ajoutent, partage son lien : `https://nookup.me/app/chats?bot=pseudo.du.bot`. Il faut être connecté à Nookup avant de l'ouvrir. Une fois le bot dans un groupe, son profil propose aussi « Ajouter à un groupe ».
 
-Dans tous les cas, seul le propriétaire d'un groupe peut y ajouter un bot.
+Dans tous les cas, seuls le propriétaire et les administrateurs d'un groupe peuvent y ajouter un bot. Seul le propriétaire peut ensuite l'autoriser à supprimer des messages, expulser, bannir ou rendre muet.
 
 - Bot privé : seuls son propriétaire et les membres de son équipe peuvent l'ajouter.
 - Bot public : tout le monde peut l'ajouter à ses groupes, avec son lien ou depuis son profil.
