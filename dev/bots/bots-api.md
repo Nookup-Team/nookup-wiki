@@ -246,6 +246,8 @@ Quand le bot bannit, expulse ou rend muet lui-même, il ne reçoit pas l'événe
 
 `wss://nookup.me/api/bot/v1/call?g={groupe}` fait entrer le bot dans l'appel. Le son et l'image y passent chiffrés de bout en bout, avec un échange de clés entre les participants. C'est la partie la plus longue à écrire soi-même : passe par un module, ou lis le code en [Rust](https://github.com/Nookup-Team/nookup-rs) ou en [Python](https://github.com/Nookup-Team/nookup-py).
 
+Avec `&speaker=1`, le bot entre seulement pour l'enceinte, sans place dans la room. Un déplacement ou un partage d'écran renvoie alors l'erreur `not_in_room`.
+
 Les déplacements sont de simples messages JSON :
 
 | Message envoyé | Effet |

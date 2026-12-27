@@ -69,6 +69,7 @@ Chaque fonction s'écrit avec `async def`, et chaque appel à Nookup avec `await
 | `ctx.mute_member(personne, 600)` | Rendre muet, avec `Permission.MUTE_MEMBERS` et le même accord |
 | `ctx.unmute_member(personne)` | Rendre la parole |
 | `ctx.join_call(deafened=True)` | Rejoindre l'appel casque coupé. Ensuite : `appel.set_deafened(False)` et `appel.set_muted(True)` |
+| `ctx.join_call(speaker_only=True)` | Rejoindre l'appel seulement pour l'enceinte, sans place dans la room |
 | `ctx.author_is_owner()` | L'auteur est-il le propriétaire du groupe ? |
 | `ctx.author_is_admin()` | L'auteur est-il administrateur ou propriétaire du groupe ? |
 

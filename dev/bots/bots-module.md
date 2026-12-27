@@ -48,6 +48,7 @@ Et tout ce que le bot peut faire dans ce groupe :
 | `ctx.author_is_admin()` | L'auteur est-il administrateur ou propriétaire du groupe ? |
 | `ctx.join_call()` | Rejoindre l'appel |
 | `ctx.join_call_deafened()` | Rejoindre l'appel casque coupé |
+| `ctx.join_call_for_speaker()` | Rejoindre l'appel seulement pour l'enceinte, sans place dans la room |
 | `ctx.leave()` | Quitter le groupe |
 
 ## <span style="color: #60A5FA;">🔷 Commandes /</span>
