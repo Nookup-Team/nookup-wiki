@@ -64,6 +64,7 @@ Mets `await` devant chaque appel à Nookup. Dans un programme plus grand, rempla
 | `ctx.muteMember(personne, 600)` | Rendre muet, avec `Permission.MuteMembers` et le même accord |
 | `ctx.unmuteMember(personne)` | Rendre la parole |
 | `ctx.joinCall({ deafened: true })` | Rejoindre l'appel casque coupé. Ensuite : `appel.setDeafened(false)` et `appel.setMuted(true)` |
+| `ctx.joinCall({ speakerOnly: true })` | Rejoindre l'appel seulement pour l'enceinte, sans place dans la room |
 | `ctx.authorIsOwner()` | L'auteur est-il le propriétaire du groupe ? |
 | `ctx.authorIsAdmin()` | L'auteur est-il administrateur ou propriétaire du groupe ? |
 

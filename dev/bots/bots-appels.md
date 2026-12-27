@@ -193,6 +193,20 @@ En Python et en Node.js, l'événement s'appelle `skip`, avec `forward`.
 
 En Python, ces deux fonctions s'appellent `wait_for_room` et `speaker_live` ; en Node.js, `waitForRoom` et `speakerLive`.
 
+### <span style="color: #60A5FA;">🔶 Sans prendre de place</span>
+
+Un bot qui ne sert qu'à l'enceinte, comme une radio, peut entrer sans s'asseoir :
+
+```rust
+let appel = ctx.join_call_for_speaker().await?;
+```
+
+Il n'apparaît pas dans la room et n'est pas compté dans les participants. Le chef de la room l'autorise comme les autres et le retrouve dans les réglages de la room. Il faut les permissions « Rejoindre les appels » et « Gérer la room ».
+
+En échange, il n'entend rien, ne partage pas d'écran et ne se déplace pas. Sa voix ne passe que par l'enceinte, avec `speaker_live` : `play` ne s'entend pas.
+
+En Python : `ctx.join_call(speaker_only=True)`. En Node.js : `ctx.joinCall({ speakerOnly: true })`.
+
 La différence avec `play` : l'enceinte est posée dans la room et tout le monde peut voir ce qu'elle joue ; `play` est la voix du bot.
 
 ## <span style="color: #60A5FA;">🔷 Suivre l'appel</span>

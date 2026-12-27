@@ -125,6 +125,7 @@ Toutes les erreurs de l'API ont la même forme :
 | --- | --- | --- | --- |
 | `no_active_call` | 409 | Il n'y a pas d'appel dans ce groupe | Demande à quelqu'un de le lancer, ou attends l'événement `call.start` |
 | `call_not_joined` | 409 | Le bot veut envoyer de la vidéo sans être dans l'appel | Rejoins d'abord l'appel |
+| `not_in_room` | dans l'appel | Le bot est entré seulement pour l'enceinte et veut se déplacer ou partager son écran | Rejoins l'appel sans `speaker=1` |
 
 ## <span style="color: #60A5FA;">🔷 Problème de notre côté</span>
 
