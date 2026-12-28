@@ -183,6 +183,16 @@ let radio = appel.speaker_live("France Inter", "https://icecast.radiofrance.fr/f
 
 Le son sort de l'enceinte : il baisse avec la distance, et le chef de la room peut le mettre en pause ou changer son volume. Il s'arrête avec `radio.stop()`, ou quand quelqu'un met une autre musique. Un bot joue un seul son à la fois : `speaker_live` remplace ce que jouait `play`.
 
+Au centre du disque, les membres voient l'avatar du bot. Pour y mettre une autre image, comme le logo de la radio, donne son adresse :
+
+```rust
+let radio = appel.speaker_live_with_image("France Inter", "https://exemple.fr/logo.png", "https://icecast.radiofrance.fr/franceinter-midfi.mp3").await?;
+```
+
+En Python : `appel.speaker_live(nom, son, image="https://…")`. En Node.js : `appel.speakerLive(nom, son, { image: "https://…" })`.
+
+L'adresse commence par `https` et fait 1 000 caractères au plus. L'image est en PNG, JPEG, GIF, WebP ou AVIF, de 5 Mo au plus, carrée de préférence : elle est affichée en rond. Si elle ne se charge pas, l'avatar du bot reste.
+
 Pendant un direct, les boutons suivant et précédent de l'enceinte préviennent le bot, qui choisit quoi mettre ensuite :
 
 ```rust
