@@ -14,6 +14,8 @@ Quand Nookup sait qu'un compte appartient à une personne de moins de 18 ans, il
 
 Ces réglages ne peuvent pas être assouplis avant ses 18 ans. Dans un groupe, les autres membres peuvent toujours lui parler.
 
+À partir du **7 février 2027**, il peut aussi donner un **code d'ami** à un autre membre de moins de 18 ans. Ce code dure 24 heures et ne sert qu'une fois. La demande doit toujours être acceptée.
+
 ## <span style="color: #60A5FA;">🔷 Quelqu'un te met mal à l'aise</span>
 
 Tu n'as rien fait de mal, et tu n'as pas à gérer ça tout seul.
@@ -34,6 +36,7 @@ Tu n'as rien fait de mal, et tu n'as pas à gérer ça tout seul.
 
 - Demandez à votre enfant de vous montrer Nookup, sans le lui reprocher : un enfant qui craint une punition parle moins.
 - Vérifiez ensemble qui sont ses amis et dans quels groupes il se trouve.
+- Rappelez-lui de ne donner son code d'ami qu'à quelqu'un qu'il connaît dans la vraie vie, et de ne jamais le publier.
 - Vous pouvez signaler un profil ou un message depuis son compte.
 - Votre enfant a moins de 15 ans et il est inscrit ? Écrivez-nous à l'adresse indiquée dans les [conditions d'utilisation](https://nookup.me/cgu), avec son nom d'utilisateur. Nous vérifierons et nous supprimerons son compte.
 
